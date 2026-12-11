@@ -36,7 +36,53 @@ footer{text-align:center;color:var(--muted);padding:25px 18px 32px;font-size:.82
 @media(max-width:850px){.layout{grid-template-columns:1fr;gap:16px;margin:18px auto;padding:0 14px}nav{position:relative;top:auto;max-height:250px;padding:14px}nav div{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.card{padding:21px}}
 @media(max-width:520px){header{padding:38px 19px 34px}.layout{padding:0 11px;margin:13px auto}nav{max-height:220px}nav div{grid-template-columns:1fr 1fr}nav a{font-size:.78rem;padding:7px}.card{padding:18px;border-radius:13px;margin-bottom:13px}h2{font-size:1.12rem}body{font-size:15px}}
 @media print{body{background:#fff}header{padding:20px;background:var(--navy)!important}nav{display:none}.layout{display:block}.card{break-inside:avoid;box-shadow:none}}
-.language-wrap{max-width:1100px;margin:0 auto 22px;position:relative;z-index:2;display:flex;justify-content:flex-end;align-items:center;gap:10px}.language-bar{display:flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid rgba(227,201,149,.38);border-radius:10px;background:rgba(8,18,29,.28);backdrop-filter:blur(8px)}.language-bar label{font-size:.68rem;font-weight:800;letter-spacing:.1em;color:#e3c995}.language-bar select{max-width:210px;border:1px solid rgba(255,255,255,.25);border-radius:7px;background:#f8fafb;color:#1d2c3b;padding:7px 9px;font:600 .84rem system-ui;cursor:pointer}.language-bar select:focus{outline:2px solid var(--gold);outline-offset:2px}@media(max-width:520px){.language-wrap{margin-bottom:18px}.language-bar{width:100%;justify-content:space-between}.language-bar select{max-width:58%}}.language-switcher{max-width:1100px;margin:0 auto 22px;position:relative;z-index:20;display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}.language-switcher span{color:#e3c995;font-size:11px;font-weight:800;letter-spacing:.14em;margin-right:5px}.language-switcher a{display:inline-flex!important;align-items:center;justify-content:center;padding:8px 12px;border:1px solid rgba(227,201,149,.6);border-radius:999px;background:#fff!important;color:#17283a!important;text-decoration:none!important;font-size:11px;font-weight:800;letter-spacing:.04em;line-height:1.2}.language-switcher a:hover{background:#f3ead8!important;color:#6d5122!important}@media(max-width:520px){.language-switcher{justify-content:flex-start;gap:6px}.language-switcher span{width:100%;margin-bottom:2px}.language-switcher a{padding:8px 10px;font-size:10px}}</style></head><body>
+.language-wrap{max-width:1100px;margin:0 auto 22px;position:relative;z-index:2;display:flex;justify-content:flex-end;align-items:center;gap:10px}.language-bar{display:flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid rgba(227,201,149,.38);border-radius:10px;background:rgba(8,18,29,.28);backdrop-filter:blur(8px)}.language-bar label{font-size:.68rem;font-weight:800;letter-spacing:.1em;color:#e3c995}.language-bar select{max-width:210px;border:1px solid rgba(255,255,255,.25);border-radius:7px;background:#f8fafb;color:#1d2c3b;padding:7px 9px;font:600 .84rem system-ui;cursor:pointer}.language-bar select:focus{outline:2px solid var(--gold);outline-offset:2px}@media(max-width:520px){.language-wrap{margin-bottom:18px}.language-bar{width:100%;justify-content:space-between}.language-bar select{max-width:58%}}.language-switcher{max-width:1100px;margin:0 auto 22px;position:relative;z-index:20;display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}.language-switcher span{color:#e3c995;font-size:11px;font-weight:800;letter-spacing:.14em;margin-right:5px}.language-switcher a{display:inline-flex!important;align-items:center;justify-content:center;padding:8px 12px;border:1px solid rgba(227,201,149,.6);border-radius:999px;background:#fff!important;color:#17283a!important;text-decoration:none!important;font-size:11px;font-weight:800;letter-spacing:.04em;line-height:1.2}.language-switcher a:hover{background:#f3ead8!important;color:#6d5122!important}@media(max-width:520px){.language-switcher{justify-content:flex-start;gap:6px}.language-switcher span{width:100%;margin-bottom:2px}.language-switcher a{padding:8px 10px;font-size:10px}}
+/* Responsive desktop + mobile layout */
+@media(max-width:850px){
+ .layout{grid-template-columns:minmax(0,1fr);max-width:760px}
+ nav{position:relative;top:auto;max-height:none;overflow:visible}
+ nav>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main{min-width:0}
+}
+@media(max-width:600px){
+ body{font-size:15px;line-height:1.58}
+ header{padding:24px 15px 25px}
+ .hero,main{width:100%}
+ h1{font-size:clamp(2rem,9vw,2.65rem)}
+ .subtitle{font-size:.94rem}
+ header .hero>p:last-child{font-size:.72rem;line-height:1.4;white-space:normal}
+ .language-switcher{justify-content:flex-start;margin-bottom:15px;gap:6px}
+ .language-switcher span{width:100%;margin:0 0 3px}
+ .language-switcher a{min-height:38px;padding:9px 11px;font-size:10px}
+ .layout{display:flex;flex-direction:column;gap:12px;margin:12px auto;padding:0 10px}
+ nav{width:100%;padding:12px;border-radius:12px;max-height:205px;overflow:auto}
+ nav>b{font-size:.68rem;margin-bottom:8px}
+ nav>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ nav a{font-size:.76rem;padding:8px 7px;overflow-wrap:anywhere}
+ main{width:100%;min-width:0}
+ .card{padding:15px;margin-bottom:11px;border-radius:12px;overflow:hidden}
+ h2{font-size:1.06rem;line-height:1.35;margin-bottom:10px;padding-bottom:9px}
+ p,li{overflow-wrap:anywhere}
+ .card ul,.card ol{padding-left:19px}
+ .table-wrap{overflow:visible;border:0;margin:10px 0}
+ table{display:block;width:100%;min-width:0;font-size:.88rem;border-collapse:separate;border-spacing:0}
+ table thead{display:none}
+ table tbody{display:grid;gap:9px}
+ table tr{display:block;background:#fff!important;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(17,29,43,.045)}
+ table td{display:grid;grid-template-columns:minmax(105px,36%) minmax(0,1fr);gap:9px;padding:9px 10px;border-top:1px solid #e8edf1;overflow-wrap:anywhere}
+ table td:first-child{border-top:0;background:#f4f7f9;font-weight:750;color:var(--navy)}
+ table td:before{content:attr(data-label);font-size:.68rem;line-height:1.35;font-weight:800;letter-spacing:.025em;text-transform:uppercase;color:var(--muted);overflow-wrap:anywhere}
+ table td:first-child:before{content:""}
+ .motto{font-size:.88rem;line-height:1.5}
+ footer{padding:18px 12px 25px}
+}
+@media(max-width:360px){
+ .language-switcher a{font-size:9px;padding:8px}
+ nav>div{grid-template-columns:1fr}
+ table td{grid-template-columns:1fr;gap:3px}
+ table td:first-child:before{display:none}
+}
+</style></head><body>
 <header><div class="language-switcher" aria-label="Choose language"><span>語言</span><a href="https://utbbusinesshub.github.io/pmz-leadership-hub/">ENGLISH</a><a href="https://utbbusinesshub.github.io/pmz-leadership-hub/ru/">РУССКИЙ</a><a href="https://utbbusinesshub.github.io/pmz-leadership-hub/tr/">TÜRKÇE</a><a href="https://utbbusinesshub.github.io/pmz-leadership-hub/zh-tw/">繁體中文</a></div><div class="hero"><div class="kicker">PMZ · 聯盟內部資源</div><h1>領導中心</h1><p class="subtitle">R4 與 R5 職責、活動負責分工、專責部門及運作流程。</p><p>一個聯盟 · 一個領導團隊 · 共同承擔責任</p></div></header>
 <div class="layout"><nav><b>手冊目錄</b><div>
 <a href="#purpose">宗旨與原則</a><a href="#roster">幹部名單</a><a href="#events">活動職責</a><a href="#departments">專責部門</a><a href="#captain">隊長職責</a><a href="#vice">Vice 隊長職責</a><a href="#collective">共同負責的活動</a><a href="#winter-siege">冬季圍城戰</a> <a href="#bear-trap-1">熊陷阱－時段 1</a> <a href="#bear-trap-2">熊陷阱－時段 2</a> <a href="#crazy-joe">瘋狂喬</a> <a href="#foundry-battle">鑄造廠之戰</a> <a href="#mercenary-captain">傭兵隊長</a> <a href="#canyon-clash">峽谷衝突</a> <a href="#sunfire-castle">烈日城堡</a> <a href="#fortress-stronghold">Fortress & Stronghold Battles</a> <a href="#alliance-championship">聯盟錦標賽</a> <a href="#alliance-mobilization">聯盟動員</a> <a href="#alliance-showdown">聯盟對決</a> <a href="#brothers-in-arms">並肩作戰</a> <a href="#state-of-power">State of Power – Preparation & Battle</a> <a href="#frostdragon-tyrant">冰霜巨龍暴君</a> <a href="#frostfire-mine">冰火礦場</a> <a href="#hall-of-chiefs">首領殿堂</a><a href="#communication">溝通</a><a href="#backup">代理與交接</a><a href="#open">尚未分配的職務</a><a href="#standard">領導標準</a></div></nav>
@@ -72,4 +118,18 @@ footer{text-align:center;color:var(--muted);padding:25px 18px 32px;font-size:.82
 <section class="card" id="backup"><h2>26. Absence, 代理與交接</h2><p>若隊長無法執行職務，由副隊長接手。若兩人皆無法執行，R5 領導與副領導安排臨時代理。共同活動則由其餘 R4／R5 團隊在 R5 指揮下繼續進行。</p><p>完整交接應包含目前狀態、下一步行動、重要日期、成員承諾及尚未解決的問題。交接的目的是確保工作延續，而非追究責任。</p></section>
 <section class="card" id="open"><h2>27. 尚未分配的職務 to Finalize</h2><div class="table-wrap"><table><thead><tr><th>職務</th><th>狀態</th></tr></thead><tbody><tr><td>冰霜巨龍暴君</td><td>Captain and Vice Captain not yet assigned</td></tr><tr><td>首領殿堂</td><td>Captain and Vice Captain not yet assigned</td></tr><tr><td>Territory &amp; Alliance Development</td><td>Captain and Vice Captain not yet assigned</td></tr></tbody></table></div><p>這些職務刻意保留空缺。R5 可依據人員可用性、活動經驗與工作量平衡來確認人選。</p></section>
 <section class="card" id="standard"><h2>28. Expectations &amp; 領導標準</h2><ul><li>保持積極、可靠且容易聯繫。</li><li>對分配的職責負責，並在需要支援時主動溝通。</li><li>與 R4、R5 及活動支援幹部合作。</li><li>發布可能與其他幹部計畫衝突的指示前，先行協調。</li><li>公平對待成員，並一致地執行聯盟規範。</li><li>以解決問題及 PMZ 的長期穩定為重。</li></ul><p class="motto">一個聯盟。一個領導團隊。共同承擔責任。</p><p>每個角色都很重要。每項活動都需要準備。每位幹部都必須保持溝通。我們彼此支援、維護 PMZ 的團結，並確保聯盟不會只依賴單一成員。</p></section>
-</main></div><footer>PMZ 領導團隊 · 聯盟內部資源</footer></body></html>
+</main></div><footer>PMZ 領導團隊 · 聯盟內部資源</footer><script>
+(function(){
+ function labelTables(){
+  document.querySelectorAll('.table-wrap table').forEach(function(table){
+   var heads=Array.from(table.querySelectorAll('thead th')).map(function(th){return th.textContent.trim();});
+   table.querySelectorAll('tbody tr').forEach(function(row){
+    Array.from(row.cells).forEach(function(cell,index){
+     if(!cell.hasAttribute('data-label')) cell.setAttribute('data-label',heads[index]||'Details');
+    });
+   });
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',labelTables);else labelTables();
+})();
+</script></body></html>
