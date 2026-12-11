@@ -1,7 +1,41 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="PMZ R4 and R5 Leadership Hub"><title>PMZ Leadership Hub</title>
 <style>
-:root{--navy:#1d2c3b;--teal:#176b67;--ink:#26323d;--muted:#667583;--paper:#f4f7f8;--line:#dce4e8}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:linear-gradient(135deg,#1d2c3b,#176b67);color:#fff;padding:42px 20px}.hero,main{max-width:1100px;margin:auto}.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:700;color:#d8e8e6}h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin:10px 0}.subtitle{color:#e2ecec;margin:0}.layout{max-width:1200px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px}nav,.card{background:#fff;border:1px solid var(--line);border-radius:14px}nav{position:sticky;top:12px;align-self:start;padding:15px;max-height:calc(100vh - 24px);overflow:auto}nav b{display:block;margin-bottom:8px}nav a{display:block;padding:6px 8px;color:#52616e;text-decoration:none;border-radius:7px;font-size:.88rem}nav a:hover{background:#edf5f4;color:var(--teal)}.card{padding:22px;margin-bottom:16px;box-shadow:0 4px 16px #1d2c3b08}h2{font-size:1.3rem;color:var(--navy);margin:0 0 12px;padding-bottom:9px;border-bottom:2px solid #e8efef}p{margin:8px 0 12px}li{padding:3px 0}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px;margin:14px 0}table{width:100%;border-collapse:collapse;min-width:620px;font-size:.88rem}th{background:var(--navy);color:#fff;text-align:left;padding:10px}td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}tbody tr:nth-child(even){background:#f3f7f8}.motto{text-align:center;color:var(--teal);font-weight:800;font-size:1.1rem;padding:12px}footer{text-align:center;color:var(--muted);padding:20px;font-size:.85rem}@media(max-width:800px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none}nav div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:17px}}@media(max-width:480px){nav div{grid-template-columns:1fr}}@media print{nav{display:none}.layout{display:block}.card{break-inside:avoid;box-shadow:none}}
+:root{--navy:#111d2b;--navy2:#1b2b3d;--teal:#1e7772;--gold:#c9a96e;--gold-soft:#f3ead8;--ink:#243241;--muted:#687887;--paper:#edf1f4;--line:#dce3e9;--white:#fff;--shadow:0 12px 32px rgba(17,29,43,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:linear-gradient(180deg,#e9eef2 0,#f5f7f8 360px);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 15%,rgba(201,169,110,.22),transparent 35%),linear-gradient(120deg,#101b29 0%,#1c3447 58%,#155d5a 100%);color:#fff;padding:56px 22px 50px;border-bottom:3px solid var(--gold)}
+header:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(255,255,255,.09);border-radius:50%;right:-130px;top:-190px;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.02);pointer-events:none}
+.hero,main{max-width:1100px;margin:auto;position:relative;z-index:1}
+.kicker{text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;font-weight:800;color:#e3c995}
+h1{font-size:clamp(2.3rem,5vw,3.8rem);line-height:1.06;letter-spacing:-.035em;margin:12px 0 14px}
+.subtitle{max-width:720px;color:#dce6ed;margin:0;font-size:1.04rem}
+header .hero>p:last-child{display:inline-flex;margin:24px 0 0;padding:8px 13px;border:1px solid rgba(227,201,149,.45);border-radius:999px;color:#f2dfb9;font-size:.82rem;font-weight:700;letter-spacing:.06em}
+.layout{max-width:1280px;margin:30px auto;padding:0 22px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+nav,.card{background:var(--white);border:1px solid rgba(205,216,225,.9);border-radius:16px}
+nav{position:sticky;top:18px;align-self:start;padding:18px;max-height:calc(100vh - 36px);overflow:auto;box-shadow:var(--shadow)}
+nav>b{display:block;margin:0 0 12px;padding:0 8px;color:var(--navy);font-size:.72rem;letter-spacing:.13em}
+nav div{display:grid;gap:3px}
+nav a{display:block;padding:7px 9px;color:#526373;text-decoration:none;border-radius:8px;font-size:.83rem;line-height:1.35;transition:background .18s,color .18s}
+nav a:hover,nav a:focus{background:var(--gold-soft);color:#6d5122;outline:none}
+.card{padding:26px;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:22px}
+h2{font-size:1.24rem;line-height:1.35;color:var(--navy);margin:0 0 15px;padding:0 0 12px;border-bottom:1px solid var(--line);letter-spacing:-.015em}
+p{margin:9px 0 14px}
+li{padding:4px 0}
+.card ul,.card ol{padding-left:23px}
+.card[id^="bear-"],.card[id^="crazy"],.card[id^="foundry"],.card[id^="mercenary"],.card[id^="canyon"],.card[id^="sunfire"],.card[id^="fortress"],.card[id^="alliance-"],.card[id^="brothers"],.card[id^="state-"],.card[id^="winter"],.card[id^="frost"],.card[id^="hall"]{border-top:3px solid var(--gold)}
+.card[id^="bear-"] h2,.card[id^="crazy"] h2,.card[id^="foundry"] h2,.card[id^="mercenary"] h2,.card[id^="canyon"] h2,.card[id^="sunfire"] h2,.card[id^="fortress"] h2,.card[id^="alliance-"] h2,.card[id^="brothers"] h2,.card[id^="state-"] h2,.card[id^="winter"] h2,.card[id^="frost"] h2,.card[id^="hall"] h2{color:#244b56}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;margin:16px 0}
+table{width:100%;border-collapse:collapse;min-width:600px;font-size:.9rem}
+th{background:var(--navy2);color:#fff;text-align:left;padding:12px 13px;font-size:.8rem;letter-spacing:.025em}
+td{padding:11px 13px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#f5f8fa}
+.motto{text-align:center;color:#176b67;font-weight:850;font-size:1rem;letter-spacing:.035em;padding:16px 8px}
+footer{text-align:center;color:var(--muted);padding:25px 18px 32px;font-size:.82rem}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:16px;margin:18px auto;padding:0 14px}nav{position:relative;top:auto;max-height:250px;padding:14px}nav div{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.card{padding:21px}}
+@media(max-width:520px){header{padding:38px 19px 34px}.layout{padding:0 11px;margin:13px auto}nav{max-height:220px}nav div{grid-template-columns:1fr 1fr}nav a{font-size:.78rem;padding:7px}.card{padding:18px;border-radius:13px;margin-bottom:13px}h2{font-size:1.12rem}body{font-size:15px}}
+@media print{body{background:#fff}header{padding:20px;background:var(--navy)!important}nav{display:none}.layout{display:block}.card{break-inside:avoid;box-shadow:none}}
 </style></head><body>
 <header><div class="hero"><div class="kicker">PMZ · Internal Alliance Resource</div><h1>Leadership Hub</h1><p class="subtitle">R4 &amp; R5 responsibilities, event ownership, special departments and operating procedures.</p><p>One alliance · One leadership team · Shared responsibility</p></div></header>
 <div class="layout"><nav><b>HANDBOOK CONTENTS</b><div>
