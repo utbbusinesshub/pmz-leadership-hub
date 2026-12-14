@@ -1,3 +1,11 @@
 [[edge_functions]]
 function = "leadership-auth"
-path = ["/leadership.html", "/leadership/", "/leadership/*"]
+path = "/leadership.html"
+
+[[edge_functions]]
+function = "leadership-auth"
+path = "/leadership/"
+
+[[edge_functions]]
+function = "leadership-auth"
+path = "/leadership/*"
