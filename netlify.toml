@@ -4,6 +4,14 @@ path = "/leadership"
 
 [[edge_functions]]
 function = "leadership-auth"
+path = "/leadership/"
+
+[[edge_functions]]
+function = "leadership-auth"
+path = "/leadership/index.html"
+
+[[edge_functions]]
+function = "leadership-auth"
 path = "/leadership/*"
 
 [[edge_functions]]
