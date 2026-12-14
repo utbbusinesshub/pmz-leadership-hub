@@ -9,8 +9,8 @@ main{max-width:1000px;margin:24px auto;padding:0 16px}.panel,.card{background:wh
 </style></head><body>
 <header><div class="wrap"><a class="toplink" href="./">← Back to Leadership Handbook</a><div class="kicker">PMZ · Internal Resource</div><h1>R4/R5 Leadership Center</h1><p>Officer responsibilities, event ownership, coordination and handover.</p></div></header>
 <main>
-<section id="gate" class="panel lock"><div style="font-size:2rem">🔒</div><h2>Leadership access</h2><p class="muted">Enter the shared leadership passphrase to view the R4/R5 working guide.</p><form id="unlock"><input id="pass" type="password" autocomplete="current-password" placeholder="Shared leadership passphrase" required><button class="btn" type="submit">Unlock leadership guide</button></form><p id="error" class="muted" role="status"></p></section>
-<div id="content" class="hidden">\n<div class="panel"><b>Leadership tools</b><div class="tools"><input id="quickSearch" type="search" placeholder="Search officer, event or responsibility…"><button class="btn secondary" id="printGuide" type="button">Print / Save PDF</button><button class="btn" id="lockGuide" type="button">Lock workspace</button></div><p class="muted">Search filters the guide below. Use Print / Save PDF to keep an offline copy for authorized officers.</p></div>
+
+<div id="content">\n<div class="panel"><b>Leadership tools</b><div class="tools"><input id="quickSearch" type="search" placeholder="Search officer, event or responsibility…"><button class="btn secondary" id="printGuide" type="button">Print / Save PDF</button><a class="btn secondary" href="./">Back to handbook</a></div><p class="muted">Search filters the guide below. Use Print / Save PDF to keep an offline copy for authorized officers.</p></div>
 <div class="note"><b>Leadership standard:</b> Captains organize, prepare and communicate. Vice Captains support and take over when needed. If both are unavailable, R5 Lead/Co-Lead arranges coverage. Collective events remain shared R4/R5 responsibilities.</div>
 <section class="card"><h2>1. R4 responsibilities</h2><div class="grid">
 <div><h3>Event ownership</h3><ul><li>Own the assigned event from planning through execution.</li><li>Confirm date, time, roster, roles and objectives.</li><li>Post clear instructions early and remind participants.</li><li>Coordinate deployment, rallies, attendance and tactical changes.</li><li>Review results and report issues or improvements to R5.</li></ul></div>
@@ -30,13 +30,8 @@ main{max-width:1000px;margin:24px auto;padding:0 16px}.panel,.card{background:wh
 </div></main>
 <script>
 (function(){
- const expected="PMZ-Leaders-62!";
- const form=document.getElementById("unlock"),input=document.getElementById("pass");
- form.addEventListener("submit",function(e){e.preventDefault();if(input.value===expected){document.getElementById("gate").classList.add("hidden");document.getElementById("content").classList.remove("hidden");sessionStorage.setItem("pmzLeadUnlocked","1");}else{document.getElementById("error").textContent="That passphrase is not correct. Please check with PMZ leadership.";input.value="";}});
- if(sessionStorage.getItem("pmzLeadUnlocked")==="1"){document.getElementById("gate").classList.add("hidden");document.getElementById("content").classList.remove("hidden");}
- document.getElementById("lockGuide").addEventListener("click",function(){sessionStorage.removeItem("pmzLeadUnlocked");document.getElementById("content").classList.add("hidden");document.getElementById("gate").classList.remove("hidden");input.value="";});
  document.getElementById("printGuide").addEventListener("click",function(){window.print();});
  document.getElementById("quickSearch").addEventListener("input",function(){const q=this.value.toLowerCase();document.querySelectorAll("#content .card").forEach(function(card){card.style.display=!q||card.textContent.toLowerCase().includes(q)?"":"none";});});
- document.getElementById("copyHandover").addEventListener("click",function(){const t="Event / Department:\nCurrent owner:\nTemporary cover:\nStatus:\nNext action and deadline:\nImportant notes:";navigator.clipboard.writeText(t).then(()=>this.textContent="Copied!").catch(()=>this.textContent="Copy unavailable");});
+ document.getElementById("copyHandover").addEventListener("click",function(){const t="Event / Department:\\nCurrent owner:\\nTemporary cover:\\nStatus:\\nNext action and deadline:\\nImportant notes:";navigator.clipboard.writeText(t).then(()=>this.textContent="Copied!").catch(()=>this.textContent="Copy unavailable");});
 })();
 </script></body></html>
