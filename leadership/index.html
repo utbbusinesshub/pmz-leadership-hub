@@ -10,9 +10,8 @@ input{width:100%;padding:12px;border:1px solid #bdc9d3;border-radius:9px;font:in
 </style></head><body>
 <header><div class="hero"><div class="kicker">PMZ · R4 / R5</div><h1>Leadership Command Center</h1><p class="subtitle">Officer responsibilities, event ownership, department operations and leadership handover.</p><div class="toplinks"><a href="../">Public Leadership Handbook</a><a href="#responsibilities">Responsibilities</a><a href="#departments">Departments</a></div></div></header>
 <main>
-<div class="panel" id="access"><span class="tag">SHARED LEADERSHIP ACCESS</span><h2 style="margin-top:12px">Leadership access</h2><p>Enter the shared leadership passphrase to open the R4/R5 reference.</p><form id="login"><input id="pass" type="password" autocomplete="current-password" placeholder="Shared leadership passphrase" required><button type="submit">Unlock leadership reference</button></form><div class="error" id="error" role="status"></div><p class="muted">Access setup is not yet configured. The administrator must connect a real server-side access layer before confidential information is placed here.</p></div>
-<div id="content" class="hidden">
-<div class="warning"><b>Security note:</b> This page is currently a front-end prototype. A password check in a static GitHub Pages file is not secure because page source can be inspected. Do not put private member information, disciplinary records or sensitive strategy here until server-side authentication is enabled.</div>
+<div id="content">
+
 <section class="card" id="responsibilities"><h2>R4 responsibilities — shared operating standard</h2><p>R4 officers own their assigned events or departments, communicate proactively and keep R5 informed. Assignments are responsibilities, not personal territories.</p><div class="grid">
 <div class="role"><b>Event Captains</b><ul><li>Understand event format, requirements, schedule and alliance objectives.</li><li>Prepare and communicate plans early.</li><li>Coordinate registrations, participant lists and team selection.</li><li>Give clear instructions on roles, timing and expectations.</li><li>Coordinate with Vice Captains and support officers.</li><li>Monitor participation and adjust when circumstances change.</li><li>Escalate risks, conflicts and approval decisions to R5.</li><li>Share a short post-event review.</li></ul></div>
 <div class="role"><b>Vice Captains</b><ul><li>Stay informed about plans, schedules and changes.</li><li>Actively assist the Captain.</li><li>Communicate reminders and instructions.</li><li>Take over when the Captain is unavailable.</li><li>Keep event information accessible for continuity.</li><li>Discuss improvements and raise important matters with R5.</li></ul></div>
@@ -44,12 +43,5 @@ input{width:100%;padding:12px;border:1px solid #bdc9d3;border-radius:9px;font:in
 </div>
 </main>
 <script>
-/* SECURITY CONFIGURATION REQUIRED:
-   Replace the empty value with the SHA-256 hex digest of the shared passphrase.
-   This client-side gate is only a convenience barrier, NOT real security.
-   Use server-side authentication before adding confidential information.
-*/
-const SHARED_PASSWORD_SHA256 = "";
-const form=document.getElementById('login'),content=document.getElementById('content'),error=document.getElementById('error');
-form.addEventListener('submit',async function(e){e.preventDefault();if(!SHARED_PASSWORD_SHA256){error.textContent='Access is not configured yet. A secure shared-password service must be connected first.';return;}const value=document.getElementById('pass').value;const bytes=new TextEncoder().encode(value);const digest=await crypto.subtle.digest('SHA-256',bytes);const hex=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===SHARED_PASSWORD_SHA256){content.classList.remove('hidden');document.getElementById('access').classList.add('hidden');}else error.textContent='Incorrect passphrase. Please try again.';});
+// Access is enforced by the Netlify Edge Function before this page is served.
 </script></body></html>
