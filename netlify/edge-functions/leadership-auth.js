@@ -19,4 +19,3 @@ export default async (request, context) => {
   }
   return context.next();
 };
-export const config = { path: ["/leadership.html", "/leadership/", "/leadership/*"] };
