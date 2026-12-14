@@ -1,4 +1,4 @@
-export default async (request) => {
+export default async (request, context) => {
   const password = Netlify.env.get("PMZ_PASSWORD");
   if (!password) return new Response("Leadership access is not configured.", { status: 503, headers: { "cache-control": "no-store" } });
   const authorization = request.headers.get("authorization") || "";
@@ -17,6 +17,6 @@ export default async (request) => {
       "content-type": "text/plain; charset=utf-8"
     }});
   }
-  return Netlify.next();
+  return context.next();
 };
 export const config = { path: "/leadership.html" };
