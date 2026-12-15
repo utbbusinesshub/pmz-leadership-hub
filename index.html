@@ -220,3 +220,4 @@ function resetChecks(){document.querySelectorAll("#checklist input").forEach(x=>
 function saveNotes(){try{localStorage.setItem("pmzMemberNotes",memberNotes.value);notesResult.textContent="Saved on this device. Other members cannot see these notes.";}catch(e){notesResult.textContent="Local saving is unavailable in this browser.";}}
 try{memberNotes.value=localStorage.getItem("pmzMemberNotes")||"";}catch(e){}
 </script></body></html>
+<!-- PMZ member portal: refresh deployment -->
