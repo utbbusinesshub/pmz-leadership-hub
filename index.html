@@ -13,14 +13,14 @@ footer{text-align:center;color:var(--muted);padding:22px;font-size:.8rem}
 </style></head><body>
 <header><div class="wrap top"><div class="brand"><small>WHITEOUT SURVIVAL · ALLIANCE RESOURCE</small><h1>PMZ Member Command Center</h1><p>Guides, event knowledge, calculators and tools for every member.</p></div><a class="private" href="/leadership/">🔒 R4/R5 Leadership Hub</a></div></header>
 <nav><div class="navinner" aria-label="Portal sections">
-<button class="tab active" data-view="home">Home</button><button class="tab" data-view="wiki">Game Wiki</button><button class="tab" data-view="bear">🐻 Bear Trap</button><button class="tab" data-view="events">Events & Battles</button><button class="tab" data-view="calculators">Calculators</button><button class="tab" data-view="tools">Member Tools</button><button class="tab" data-view="guides">Growth Guides</button>
+<button class="tab active" data-view="home">Home</button><button class="tab" data-view="wiki">Game Wiki</button><button class="tab" data-view="bear">🐻 Bear Trap</button><button class="tab" data-view="fortune">✨ Mia’s Fortune</button><button class="tab" data-view="events">Events & Battles</button><button class="tab" data-view="calculators">Calculators</button><button class="tab" data-view="tools">Member Tools</button><button class="tab" data-view="guides">Growth Guides</button>
 </div></nav>
 <main>
 <section class="view active" id="home">
 <div class="panel hero"><h2>Welcome to the PMZ Member Command Center</h2><p>This is the shared knowledge and utility center for PMZ members. Find practical explanations, prepare for events, calculate time and resources, and use simple planning tools. Content will be expanded and reviewed as game systems change.</p><div class="notice">Game values and event rules can change after updates. Where a calculator asks for a game-specific value, enter the value shown in your own account rather than relying on an outdated fixed number.</div></div>
 <div class="cards">
 <button class="card" data-go="wiki"><div class="emoji">📚</div><b>Whiteout Survival Wiki</b><span>Buildings, heroes, troops, research, resources, equipment and game systems.</span></button>
-<button class="card" data-go="bear"><div class="emoji">🐻</div><b>Bear Trap Masterclass</b><span>Rally leaders, joiner heroes, troop ratios and damage optimization.</span></button><button class="card" data-go="events"><div class="emoji">⚔️</div><b>Events & Battle Guides</b><span>Preparation checklists and practical event strategies.</span></button>
+<button class="card" data-go="bear"><div class="emoji">🐻</div><b>Bear Trap Masterclass</b><span>Rally leaders, joiner heroes, troop ratios and damage optimization.</span></button><button class="card" data-go="fortune"><div class="emoji">✨</div><b>Mia’s Fortune Hut Simulator</b><span>Practice orb reveals, track Fortune Tokens, test wish costs and plan free rewards.</span></button><button class="card" data-go="events"><div class="emoji">⚔️</div><b>Events & Battle Guides</b><span>Preparation checklists and practical event strategies.</span></button>
 <button class="card" data-go="calculators"><div class="emoji">🧮</div><b>Calculators</b><span>Speedup conversion, training, healing and resource planning.</span></button>
 <button class="card" data-go="tools"><div class="emoji">🧰</div><b>Member Tools</b><span>March planner, event checklist, time-zone helper and notes.</span></button>
 <button class="card" data-go="guides"><div class="emoji">📈</div><b>Growth Guides</b><span>F2P development priorities, daily routine and battle readiness.</span></button>
@@ -92,6 +92,45 @@ footer{text-align:center;color:var(--muted);padding:22px;font-size:.8rem}
 <ul><li>Joining with a strong PvP hero whose first Expedition skill does not help Bear Trap.</li><li>Putting the useful hero in slot 2 or 3 instead of slot 1.</li><li>Sending two identical joiner buffs in one march and expecting both to apply.</li><li>Starting too many weak rallies instead of filling the strongest available rallies.</li><li>Using the same troop ratio for every account without comparing reports.</li><li>Leaving cities far from the trap, wasting time on march travel.</li></ul>
 <p class="muted">Reference basis: current community guides and Whiteout Survival Wiki mechanics. Hero generations, skill values and optimal ratios can change. PMZ should verify the current Expedition skill descriptions in-game and use member battle reports to settle the best setup for our roster.</p>
 </div></section>
+<section class="view" id="fortune"><div class="panel">
+<h2>✨ Mia’s Fortune Hut Simulator</h2>
+<p class="muted">Practice a Fortune Hut round without spending in-game tokens. This is an unofficial probability-based simulator, not a connection to your game account.</p>
+<div class="notice"><b>How to use:</b> Choose your Wish Reward, start a board, then reveal orbs. The simulator tracks token cost, rewards and your running balance. The wish can appear on any of the 10 orbs. Once found, reset is free.</div>
+<div class="two">
+<div class="wikiitem"><h3>Session setup</h3>
+<label>Wish reward <select id="fortuneWish"><option value="Fire Crystal ×150">Fire Crystal ×150</option><option value="Essence Stone ×18">Essence Stone ×18</option><option value="General Speedup ×120h">General Speedup ×120h</option><option value="Gems ×40,000">Gems ×40,000</option><option value="Custom wish">Custom wish (other state reward)</option></select></label>
+<label>Current Fortune Tokens <input type="number" id="fortuneBalance" min="0" value="46"></label>
+<label>Already spent this event <input type="number" id="fortuneSpent" min="0" value="0"></label>
+<label>Event days remaining <select id="fortuneDays"><option value="2">2 days</option><option value="1">1 day</option><option value="0">Event ended / planning only</option></select></label>
+<button class="action" id="fortuneStart">Start new board</button>
+<div class="result" id="fortuneStatus">Choose your wish reward and start a board.</div>
+</div>
+<div class="wikiitem"><h3>Round statistics</h3>
+<div class="three"><div><span class="muted">Next orb</span><h2 id="fortuneNext">—</h2></div><div><span class="muted">Round spent</span><h2 id="fortuneRoundSpent">0</h2></div><div><span class="muted">Orbs opened</span><h2 id="fortuneOpened">0/10</h2></div></div>
+<div class="result" id="fortuneStats">Average wish cost: 66.6 tokens. Maximum: 96 tokens.</div>
+<p class="muted">The board uses the published reveal-position odds as a probability model. Actual hidden rewards are random; no strategy can predict which orb contains the wish.</p>
+</div></div>
+<h3>Pick an orb</h3><div class="cards" id="fortuneBoard">
+<button class="card" disabled>Start a board to reveal orbs.</button>
+</div>
+<div class="two">
+<div class="wikiitem"><h3>Token planner</h3>
+<label>Fortune Tokens in backpack <input type="number" id="fortunePlanBalance" min="0" value="46"></label>
+<label>Tokens already spent this event <input type="number" id="fortunePlanSpent" min="0" value="0"></label>
+<label>Days left (including today) <input type="number" id="fortunePlanDays" min="0" max="2" value="2"></label>
+<label>Daily mission chest activity level <select id="fortuneMission"><option value="22">All seven chests — 22/day</option><option value="12">Up to 215 points — 12/day</option><option value="5">Up to 160 points — 5/day</option><option value="0">No mission tokens</option></select></label>
+<button class="action" id="fortunePlan">Calculate token plan</button>
+<div class="result" id="fortunePlanResult">Enter your balance to estimate how many tokens you can have.</div>
+</div>
+<div class="wikiitem"><h3>Reward milestones</h3>
+<ul><li>20 tokens spent: 5-token milestone reward.</li><li>100 tokens spent: 12-token milestone reward.</li><li>Free daily pack: 1 token per day.</li><li>Daily mission chests can award 1, 1, 1, 2, 2, 5 and 10 tokens.</li><li>Unused Fortune Tokens carry over to the next event.</li></ul>
+<div class="notice">Best free-player planning: save tokens between runs. Based on the published odds, the average wish costs about 66.6 tokens if you reset as soon as it appears; clearing all 10 orbs costs 96.</div>
+</div></div>
+<h3>Published reveal odds</h3><div class="tablewrap"><table><thead><tr><th>Orb</th><th>Cost</th><th>Wish appears on this orb</th><th>Cumulative chance found</th></tr></thead><tbody>
+<tr><td>1</td><td>1</td><td>1.8%</td><td>1.8%</td></tr><tr><td>2</td><td>2</td><td>2.1%</td><td>3.9%</td></tr><tr><td>3</td><td>3</td><td>2.5%</td><td>6.3%</td></tr><tr><td>4</td><td>4</td><td>3.1%</td><td>9.4%</td></tr><tr><td>5</td><td>6</td><td>3.8%</td><td>13.2%</td></tr><tr><td>6</td><td>8</td><td>5.2%</td><td>18.4%</td></tr><tr><td>7</td><td>12</td><td>7.1%</td><td>25.5%</td></tr><tr><td>8</td><td>15</td><td>11.2%</td><td>36.7%</td></tr><tr><td>9</td><td>20</td><td>19.5%</td><td>56.2%</td></tr><tr><td>10</td><td>25</td><td>43.8%</td><td>100%</td></tr>
+</tbody></table></div>
+<p class="muted">Probability and token ladder reference: WoSTools Mia’s Fortune Hut Simulator. Reward pools and reward amounts can vary by state age/event version. <a href="https://wostools.net/mias-fortune-hut-simulator" target="_blank" rel="noopener">Open original reference</a>.</p>
+</div></section>
 <section class="view" id="events"><div class="panel"><h2>Events & Battle Guides</h2><p class="muted">Use these as baseline preparation checklists. Follow the current in-game event rules and PMZ leadership instructions if they differ.</p>
 <div class="wikiitem"><h3>Bear Trap</h3><ul><li>Check the assigned slot and event time.</li><li>Use the designated rally heroes and troop setup advised by the rally lead.</li><li>Join rallies promptly; avoid starting competing rallies if the plan is centralized.</li><li>Use damage buffs when instructed and available.</li><li>Report participation or technical issues to the slot captain.</li></ul></div>
 <div class="wikiitem"><h3>Crazy Joe</h3><ul><li>Read the alliance announcement for the current formation and placement plan.</li><li>Keep city defense and troop availability ready before the event begins.</li><li>Reinforce assigned members according to the plan; avoid uncoordinated troop movement.</li><li>Monitor rally and defense instructions throughout the waves.</li></ul></div>
@@ -126,10 +165,20 @@ footer{text-align:center;color:var(--muted);padding:22px;font-size:.8rem}
 </main><footer>PMZ Member Command Center · Whiteout Survival member resource · Verify patch-sensitive values in-game.</footer>
 <script>
 const tabs=[...document.querySelectorAll("[data-view]")];function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));tabs.forEach(t=>t.classList.toggle("active",t.dataset.view===id));history.replaceState(null,"","#"+id);window.scrollTo({top:0,behavior:"smooth"});}
-tabs.forEach(t=>t.addEventListener("click",()=>showView(t.dataset.view)));document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.go)));if(["home","wiki","bear","events","calculators","tools","guides"].includes(location.hash.slice(1)))showView(location.hash.slice(1));
+tabs.forEach(t=>t.addEventListener("click",()=>showView(t.dataset.view)));document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.go)));if(["home","wiki","bear","fortune","events","calculators","tools","guides"].includes(location.hash.slice(1)))showView(location.hash.slice(1));
 document.getElementById("wikiSearch").addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("#wikiList .wikiitem").forEach(x=>x.style.display=x.textContent.toLowerCase().includes(q)?"":"none");});
 document.getElementById("bearPreset").addEventListener("change",e=>{if(e.target.value!=="custom"){const a=e.target.value.split(",").map(Number);bearInf.value=a[0];bearLan.value=a[1];bearMark.value=a[2];}});
 function bearRatioCalc(){const cap=Math.max(0,Math.floor(+bearCap.value||0)),a=[+bearInf.value||0,+bearLan.value||0,+bearMark.value||0],sum=a.reduce((x,y)=>x+y,0);if(a.some(x=>x<0)||sum!==100){bearRatioResult.textContent="The three percentages must total exactly 100%.";return;}const n=a.map(x=>Math.floor(cap*x/100));n[2]+=cap-n.reduce((x,y)=>x+y,0);bearRatioResult.textContent="Total: "+cap.toLocaleString()+" troops\\nInfantry: "+n[0].toLocaleString()+" ("+a[0]+"%)\\nLancers: "+n[1].toLocaleString()+" ("+a[1]+"%)\\nMarksmen: "+n[2].toLocaleString()+" ("+a[2]+"%)";}
+
+const fortuneCosts=[1,2,3,4,6,8,12,15,20,25],fortuneWeights=[1.8,2.1,2.5,3.1,3.8,5.2,7.1,11.2,19.5,43.8];
+let fortuneGame=null;
+function fortunePickWishIndex(){let r=Math.random()*100,c=0;for(let i=0;i<fortuneWeights.length;i++){c+=fortuneWeights[i];if(r<c)return i;}return 9;}
+function fortuneDrawPrize(){const p=["100K Meat","100K Wood","100K Coal","100K Iron","5m General Speedup","1h General Speedup","100 Gems","Hero XP","Charm Design","Fire Crystal"];return p[Math.floor(Math.random()*p.length)];}
+function fortuneUpdate(){if(!fortuneGame)return;fortuneNext.textContent=fortuneGame.opened<10?fortuneCosts[fortuneGame.opened]:"—";fortuneRoundSpent.textContent=fortuneGame.spent;fortuneOpened.textContent=fortuneGame.opened+"/10";fortuneStatus.textContent=fortuneGame.won?"Wish found! You can reset for free and start another round.":fortuneGame.opened===10?"Board complete. Start a new board.":"Wish: "+fortuneGame.wish+"\nTokens remaining: "+fortuneGame.balance+"\nTap the next orb to reveal it.";fortuneBoard.innerHTML="";for(let i=0;i<10;i++){let b=document.createElement("button");b.className="card";b.disabled=i<fortuneGame.opened||fortuneGame.won||fortuneGame.opened!==i;b.innerHTML='<div class="emoji">'+(i<fortuneGame.opened?(fortuneGame.reveals[i].wish?'✨':'🔹'):'🔮')+'</div><b>Orb '+(i+1)+'</b><span>'+(i<fortuneGame.opened?fortuneGame.reveals[i].label:'Cost: '+fortuneCosts[i]+' tokens')+'</span>';b.addEventListener("click",()=>fortuneReveal(i));fortuneBoard.appendChild(b);}}
+function fortuneStart(){let balance=Math.max(0,Math.floor(+fortuneBalance.value||0));fortuneGame={wish:fortuneWish.value,opened:0,spent:0,balance,won:false,wishAt:fortunePickWishIndex(),reveals:[]};fortuneUpdate();}
+function fortuneReveal(i){if(!fortuneGame||fortuneGame.won||i!==fortuneGame.opened)return;let cost=fortuneCosts[i];if(fortuneGame.balance<cost){fortuneStatus.textContent="Not enough tokens for this orb. Add tokens in the planner or wait for another event.";return;}fortuneGame.balance-=cost;fortuneGame.spent+=cost;let won=i===fortuneGame.wishAt;fortuneGame.reveals.push({wish:won,label:won?"WISH REWARD — "+fortuneGame.wish:fortuneDrawPrize()});fortuneGame.opened++;if(won)fortuneGame.won=true;fortuneUpdate();}
+function fortunePlan(){let bal=Math.max(0,+fortunePlanBalance.value||0),spent=Math.max(0,+fortunePlanSpent.value||0),days=Math.max(0,+fortunePlanDays.value||0),missions=Math.max(0,+fortuneMission.value||0),free=days*(missions+1),milestones=(spent<20&&spent+bal+free>=20?5:0)+(spent<100&&spent+bal+free>=100?12:0),total=bal+free+milestones;fortunePlanResult.textContent="Projected tokens: "+total+"\nDaily free + missions: "+free+"\nPotential milestone payback: "+milestones+"\nAverage wishes at 66.6 tokens: "+(total/66.6).toFixed(2)+"\nGuaranteed full rounds at 96 tokens: "+Math.floor(total/96)+"\nTokens needed for one guaranteed wish: "+Math.max(0,96-total);}
+fortuneStart.addEventListener("click",fortuneStart);fortunePlan.addEventListener("click",fortunePlan);
 function fmt(sec){sec=Math.max(0,Math.round(sec));const d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),s=sec%60;return [d?d+"d":"",h?h+"h":"",m?m+"m":"",s?s+"s":""].filter(Boolean).join(" ")||"0s";}
 function speedCalc(){let s=(+sd.value||0)*86400+(+sh.value||0)*3600+(+sm.value||0)*60;speedResult.textContent=s.toLocaleString()+" seconds · "+(s/3600).toFixed(2)+" hours · "+fmt(s);}
 function trainingCalc(){let n=+troops.value||0,b=+base.value||0,p=Math.max(0,+bonus.value||0),q=Math.max(1,+queues.value||1);let sec=n*b/(1+p/100)/q;trainingResult.textContent="Estimated total: "+fmt(sec)+" ("+(sec/3600).toFixed(2)+" hours).";}
